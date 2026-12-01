@@ -21,6 +21,14 @@ are financial stability, healthcare safety and secure digital infrastructure.
 > duplicates, forks of third-party work, retired projects, and asset-only
 > folders.
 
+## Coverage by pillar
+
+| Pillar | Status |
+|---|---|
+| Financial stability | Every project in this repository |
+| Secure digital infrastructure | Contract Audit — now in [`historical-archive/`](historical-archive/) |
+| Healthcare safety | **No code in this repository.** It does not belong under "Financial AI Systems"; it wants a separate repository rather than being folded in here. |
+
 ## Projects
 
 | Folder | Project | Pillar | Evidence value |
@@ -85,12 +93,57 @@ One 7-portfolio-results-rollup table per built project: baseline, metric, and ou
 │
 │   ── earlier work, promoted out of previous/ ──
 ├── 6-portfolio-optimization-engine/
-└── 5-volatility-forecasting/
+├── 5-volatility-forecasting/
+├── 8-asset-monitor-dashboard/
+├── 9-giant-portfolio-tracker/
+│
+└── historical-archive/     ── superseded and third-party work, labelled
 ```
 
 Every rebuilt project carries the same skeleton: `README.md`, `src/`, `data/`, `results/`, `tests/`, `website/`.
 
 > Earlier and off-theme prior work (dashboards, consumer apps, templates, and other non-endeavor folders) has been moved to a separate `archive-prior-work` repository to keep this repository focused on the endeavor. It remains recoverable from this repository's git history.
+
+## Data, and where it comes from
+
+[**`DATA-SOURCES.md`**](DATA-SOURCES.md) is the catalogue of every market- and
+financial-data source this repository uses, has evaluated, or may use — what it
+costs, what the catch is, and why we did or did not buy it. Add an entry there
+before adding a dependency on a new source.
+
+The sites in this repository follow the shape the 13F tracker has used from the
+start: **a pipeline produces `data.json`, and the site is pure static**.
+Browsers cannot call SEC EDGAR or market APIs directly (CORS, and per-client
+rate limits), so precomputation is not a shortcut — it is the only workable
+architecture for a static deploy.
+
+Projects that ship **sample data so the site renders before any live pull**
+label it in the payload and on the page:
+
+- Filing Intelligence uses **fictional issuers**. Attaching invented
+  risk-factor language to a real ticker would produce something that reads like
+  an SEC disclosure without being one.
+- Contagion uses **simulated series**, built from a factor model with planted
+  structure so the estimators can be checked against a known answer.
+
+Replace either with real data in one command — see each project's README.
+
+## Automation
+
+`.github/workflows/` must stay at the repository root; GitHub Actions reads
+workflows from nowhere else.
+
+| Workflow | Schedule | What it does |
+|---|---|---|
+| [`giant-portfolio-refresh.yml`](.github/workflows/giant-portfolio-refresh.yml) | Feb 17 · May 18 · Aug 18 · Nov 17 | Rebuilds `9-giant-portfolio-tracker/` from the 13F aggregators, on the filing calendar. Has a `rebuild` mode that re-derives the page from committed data with no network calls. |
+| [`refresh-filings.yml`](.github/workflows/refresh-filings.yml) | Manual only | Pulls real filings for `2-filing-intelligence/`. Deliberately not scheduled — a cron that commits real pulls before a person has done one and logged it inverts ground rule 1. |
+| [`finalize-models.yml`](.github/workflows/finalize-models.yml) | Manual only | Model-card finalisation. |
+| [`tests.yml`](.github/workflows/tests.yml) | On push / PR | Test suite. |
+
+Each commits only when data actually changed, which redeploys the affected
+site. Secrets: **`DATAKIT_UA`** for filings — the SEC's fair-access policy
+requires a User-Agent naming a real contact, e.g. `Jane Doe jane@example.com`;
+without it EDGAR answers 403.
 
 ## Ground rules
 
@@ -113,9 +166,23 @@ Nothing was deleted except items the rebuild genuinely supersedes; those remain 
 |---|---|---|
 | [`6-portfolio-optimization-engine/`](6-portfolio-optimization-engine/) | Multi-agent portfolio allocation policy. | Prior original work. |
 | [`5-volatility-forecasting/`](5-volatility-forecasting/) | LSTM volatility forecasting. | Prior original work. |
+| [`8-asset-monitor-dashboard/`](8-asset-monitor-dashboard/) | Asset monitoring dashboard. | Prior original work. |
+| [`9-giant-portfolio-tracker/`](9-giant-portfolio-tracker/) | Live 13F institutional-positioning tracker. | Prior original work; deployed and refreshing on the filing calendar. |
+| [`historical-archive/`](historical-archive/) | Superseded projects and third-party code. | **Read the labels.** Contains work this repository no longer counts as a result, and one third-party project — see Attribution. |
 
 **Read the third column before citing anything here.** Forks of third-party work, duplicates, retired projects and asset-only folders are labelled as such and are not counted as results.
 
+## Attribution
+
+Third-party code is separated at the directory level rather than by a caveat.
+It currently holds
+[`historical-archive/reference-options-volatility-trading/`](historical-archive/reference-options-volatility-trading/)
+— MIT-licensed, Copyright (c) 2021 MCF Long Short, from
+`mcf-long-short/ibkr-options-volatility-trading`, a course group project at
+Union University's Masters in Computational Finance. Its `ib_client/` directory
+is Interactive Brokers' official Python TWS API.
+
+Everything outside that directory is original work.
 
 ---
 Structure only — no results are claimed here unless a project's `results/README.md` records a dated run.
