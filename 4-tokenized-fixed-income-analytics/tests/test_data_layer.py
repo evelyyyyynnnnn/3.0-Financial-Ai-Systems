@@ -103,13 +103,13 @@ def test_block_to_time_interpolates_between_endpoints():
 
 
 def test_logs_source_is_a_post_with_the_transfer_topic():
-    s = logs_source("BUIDL", TOKENS["BUIDL"]["address"], 100, 200, 0)
+    s = logs_source("USDY", TOKENS["USDY"]["address"], 100, 200, 0)
     assert s.body["method"] == "eth_getLogs"
     params = s.body["params"][0]
     assert params["topics"] == [TRANSFER_TOPIC]
     assert params["fromBlock"] == "0x64" and params["toBlock"] == "0xc8"
     # Chunks share a URL, so the cache must key on the body.
-    other = logs_source("BUIDL", TOKENS["BUIDL"]["address"], 201, 300, 1)
+    other = logs_source("USDY", TOKENS["USDY"]["address"], 201, 300, 1)
     assert datakit._fingerprint(s) != datakit._fingerprint(other)
 
 
@@ -120,7 +120,7 @@ def test_refuses_when_nothing_is_cached(tmp_path):
         load_tokens(root=tmp_path)
 
 
-def _seed(tmp_path, symbol="BUIDL", n_holders=8):
+def _seed(tmp_path, symbol="USDY", n_holders=8):
     f = datakit.Fetcher(tmp_path)
     man = f.load_manifest()
     (f.raw / "chain").mkdir(parents=True, exist_ok=True)
@@ -160,7 +160,7 @@ def test_builds_a_history_with_holders_and_transfers(tmp_path):
     tokens, meta = load_tokens(root=tmp_path)
     assert len(tokens) == 1
     tk = tokens[0]
-    assert tk.symbol == "BUIDL"
+    assert tk.symbol == "USDY"
     assert len(tk.holders) >= 7
     assert len(tk.trades) == len(tk.sizes())
     assert meta["n_tokens"] == 1
@@ -229,7 +229,7 @@ def _coverage_tree(tmp_path, fraction):
     cov.write_text(json.dumps({
         "generated_utc": "2026-09-12T00:00:00+00:00",
         "rpc": "https://example.invalid",
-        "by_symbol": {"BUIDL": {
+        "by_symbol": {"USDY": {
             "requested_blocks": [1000, 6000],
             "chunk_size": 5000,
             "chunks_requested": 10,
@@ -246,7 +246,7 @@ def test_an_incomplete_walk_is_recorded_as_incomplete(tmp_path):
 
     _coverage_tree(tmp_path, 0.2)
     cov = json.loads((tmp_path / "raw" / "chain" / "coverage.json").read_text())
-    by = cov["by_symbol"]["BUIDL"]
+    by = cov["by_symbol"]["USDY"]
 
     assert by["fraction_retrieved"] < 1.0
     assert by["chunks_retrieved"] < by["chunks_requested"]
@@ -334,7 +334,7 @@ def test_a_refused_range_is_halved_rather_than_abandoned():
             return pathlib.Path(".")
 
     got, missing, smallest = fetch.walk_token(
-        FakeFetcher(), "BUIDL", TOKENS["BUIDL"]["address"],
+        FakeFetcher(), "USDY", TOKENS["USDY"]["address"],
         1_000, 1_399, chunk=400, refresh=False, verbose=False)
 
     assert missing == [], "a range refused for its span must not be dropped"
@@ -355,7 +355,7 @@ def test_a_range_refused_even_when_tiny_is_recorded_as_missing():
             raise datakit.FetchError("nope")
 
     got, missing, _ = fetch.walk_token(
-        AlwaysRefuses(), "BUIDL", TOKENS["BUIDL"]["address"],
+        AlwaysRefuses(), "USDY", TOKENS["USDY"]["address"],
         1_000, 1_199, chunk=200, refresh=False, verbose=False)
 
     assert got == 0
@@ -376,7 +376,7 @@ def _seed_with_coverage(tmp_path, fraction):
     """A cache plus a coverage record saying the walk was only partly answered."""
     f = _seed(tmp_path)
     cov = f.raw / "chain" / "coverage.json"
-    cov.write_text(json.dumps({"by_symbol": {"BUIDL": {
+    cov.write_text(json.dumps({"by_symbol": {"USDY": {
         "requested_blocks": [1000, 56000],
         "blocks_requested": 55001,
         "blocks_retrieved": int(55001 * fraction),
@@ -436,8 +436,8 @@ def test_overlapping_cached_chunks_do_not_double_count(tmp_path):
     for i, lg in enumerate(rows):          # a real node returns a log index
         lg["logIndex"] = hex(i)
     payload = _rpc(rows)
-    for dest in ("chain/buidl-logs-000001000-000001999.json",
-                 "chain/buidl-logs-000001000-000001499.json"):
+    for dest in ("chain/usdy-logs-000001000-000001999.json",
+                 "chain/usdy-logs-000001000-000001499.json"):
         (f.raw / dest).write_bytes(payload)
         man["files"][dest] = dict(man["files"][original], source=dest,
                                   sha256=datakit.sha256_file(f.raw / dest))
@@ -470,10 +470,10 @@ def test_addresses_go_out_lower_cased():
     validates it answers a wrong one with a bare HTTP 400, which the walk
     cannot tell apart from "range too wide" -- so it halves itself to the floor
     and reports the wrong cause. Sending lower case removes the ambiguity."""
-    s = logs_source("BUIDL", TOKENS["BUIDL"]["address"], 100, 200)
+    s = logs_source("USDY", TOKENS["USDY"]["address"], 100, 200)
     sent = s.body["params"][0]["address"]
     assert sent == sent.lower(), f"address sent with mixed case: {sent}"
-    assert sent == TOKENS["BUIDL"]["address"].lower()
+    assert sent == TOKENS["USDY"]["address"].lower()
 
 
 def test_an_http_error_reports_what_the_server_said():
@@ -528,7 +528,7 @@ def test_the_walk_adopts_the_stated_cap_instead_of_bisecting():
             return pathlib.Path(".")
 
     got, missing, smallest = fetch.walk_token(
-        CapAt10(), "BUIDL", TOKENS["BUIDL"]["address"],
+        CapAt10(), "USDY", TOKENS["USDY"]["address"],
         1_000, 1_099, chunk=5000, refresh=False, verbose=False)
 
     assert missing == [], "a stated cap is not a reason to drop blocks"
@@ -546,7 +546,7 @@ def _es_page(n, last=False, status="1", message="OK", result=None):
     """An Etherscan envelope holding n synthetic Transfer logs."""
     from data.etherscan import PAGE_SIZE
     logs = [{
-        "address": TOKENS["BUIDL"]["address"].lower(),
+        "address": TOKENS["USDY"]["address"].lower(),
         "topics": [TRANSFER_TOPIC, _topic(A1), _topic(A2)],
         "data": hex(int(1.5 * 10 ** 18)),
         "blockNumber": hex(1000 + i),
@@ -603,7 +603,7 @@ def test_the_api_key_never_reaches_the_manifest():
     os.environ["ETHERSCAN_API_KEY"] = "SECRET_KEY_VALUE_123"
     try:
         from data import etherscan
-        src = etherscan.logs_source("BUIDL", TOKENS["BUIDL"]["address"],
+        src = etherscan.logs_source("USDY", TOKENS["USDY"]["address"],
                                     100, 200, page=1)
         assert "SECRET_KEY_VALUE_123" in src.url, "the real request needs the key"
         assert "SECRET_KEY_VALUE_123" not in public_url(src.url)
@@ -698,7 +698,7 @@ def test_a_complete_index_run_prints_no_cost_warning(capsys, tmp_path, monkeypat
         return dest
 
     monkeypatch.setattr(datakit.Fetcher, "get", fake_get)
-    rc = fetch.main(["--days", "90", "--tokens", "BUIDL", "--pace", "0"])
+    rc = fetch.main(["--days", "90", "--tokens", "USDY", "--pace", "0"])
     out = capsys.readouterr().out + capsys.readouterr().err
 
     assert rc == 0
@@ -710,7 +710,7 @@ def test_a_complete_index_run_prints_no_cost_warning(capsys, tmp_path, monkeypat
     assert "h) —" not in out
 
     cov = json.loads((tmp_path / "raw" / "chain" / "coverage.json").read_text())
-    entry = cov["by_symbol"]["BUIDL"]
+    entry = cov["by_symbol"]["USDY"]
     assert entry["fraction_retrieved"] == 1.0
     assert entry["backend"] == "etherscan"
     assert entry["pages_fetched"] == 1
@@ -726,7 +726,7 @@ def test_a_manifest_entry_without_a_file_is_skipped_and_reported(tmp_path):
     f = _seed(tmp_path)
     man = f.load_manifest()
     real = sorted(k for k in man["files"] if "-logs-" in k)[0]
-    man["files"]["chain/buidl-logs-0009.json"] = dict(man["files"][real])
+    man["files"]["chain/usdy-logs-0009.json"] = dict(man["files"][real])
     f._write_manifest(man)
 
     tokens, meta = load_tokens(root=tmp_path)          # must not raise
@@ -764,7 +764,7 @@ def test_logs_from_another_chain_are_not_counted_as_transfers(tmp_path):
 
     # the window this run asked for
     (f.raw / "chain" / "coverage.json").write_text(json.dumps({"by_symbol": {
-        "BUIDL": {"requested_blocks": [900, 3000], "blocks_requested": 2101,
+        "USDY": {"requested_blocks": [900, 3000], "blocks_requested": 2101,
                   "blocks_retrieved": 2101, "fraction_retrieved": 1.0,
                   "missing_ranges": []}}}), encoding="utf8")
 
@@ -772,7 +772,7 @@ def test_logs_from_another_chain_are_not_counted_as_transfers(tmp_path):
               "topics": [TRANSFER_TOPIC, _topic(A1), _topic(A2)],
               "data": hex(10 ** 18), "transactionHash": f"0xdead{i:059x}",
               "logIndex": hex(i)} for i in range(7)]
-    dest = "chain/buidl-logs-038468987-038468993.json"
+    dest = "chain/usdy-logs-038468987-038468993.json"
     (f.raw / dest).write_bytes(_rpc(wrong))
     man["files"][dest] = dict(man["files"][real],
                               sha256=datakit.sha256_file(f.raw / dest))
@@ -849,7 +849,7 @@ def test_the_result_names_the_backend_that_answered(tmp_path):
     f = _seed(tmp_path)
     (f.raw / "chain" / "coverage.json").write_text(json.dumps({
         "backend": "etherscan",
-        "by_symbol": {"BUIDL": {"requested_blocks": [900, 3000],
+        "by_symbol": {"USDY": {"requested_blocks": [900, 3000],
                                 "blocks_requested": 2101, "blocks_retrieved": 2101,
                                 "fraction_retrieved": 1.0, "missing_ranges": []}}
     }), encoding="utf8")

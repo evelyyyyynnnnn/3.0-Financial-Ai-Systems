@@ -16,7 +16,7 @@ It runs two ways, and they must not be confused:
   was deliberately put there. The absolute levels carry no information about
   any real token, and `results/latest.json` records `is_synthetic: true`.
 - `python -m src.demo --real` measures the **actual** Ethereum transfer tape
-  for BUIDL, OUSG and USDY, after `python -m data.fetch` has cached it. It
+  for OUSG and USDY, after `python -m data.fetch` has cached it. It
   writes `results/latest-real.json`, and it refuses to run at all if nothing
   real is cached rather than falling back to the synthetic tape.
 

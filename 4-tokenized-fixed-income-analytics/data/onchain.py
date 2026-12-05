@@ -39,11 +39,6 @@ RPC = os.environ.get("ETH_RPC_URL") or "https://ethereum-rpc.publicnode.com"
 # Tokenised fixed income on Ethereum mainnet. Each is a fund whose units are
 # ERC-20 tokens; the contract address is the fund.
 TOKENS = {
-    "BUIDL": {
-        "address": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
-        "decimals": 18,
-        "note": "BlackRock USD Institutional Digital Liquidity Fund",
-    },
     "OUSG": {
         "address": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
         "decimals": 18,
