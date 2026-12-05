@@ -1,24 +1,25 @@
 # Results — Contagion Observatory
 
-Nothing measured yet. This file is the only source for the numbers quoted
-elsewhere in this repository; if a figure is not here with a run date, it is not cited.
+This file is the only source for the numbers quoted elsewhere in this
+repository; if a figure is not here with a run date, it is not cited.
 
-## Measured results
+| File | Data | Reportable |
+|---|---|---|
+| [`latest-real.json`](latest-real.json) | real daily value-weighted returns of the Fama-French 10 industry portfolios | **yes** |
+| [`latest.json`](latest.json) | labelled synthetic data (`is_synthetic: true`), for tests | no |
 
-| Metric | Baseline | Result | Out-of-sample | Run date | Data vintage |
-|---|---|---|---|---|---|
-| Assets in the run universe (real, not simulated) | | | | | |
-| Transmitting-edge count and stability | | | | | |
-| Shock-propagation simulation vs. realised episodes | | | | | |
-| Published edge dataset | | | | | |
+## Measured result
 
-## Run log
+Run `2026-09-07T00:11:33+00:00` · 10 assets (10 equity industry portfolios, 0 crypto) ·
+756 trading days, 2023-07-27 to 2026-07-31 · 76 stress days (0.1005 of days) ·
+90 candidate pairs
 
-| Run | Date | Scale processed | Command | Notes |
-|---|---|---|---|---|
-| | | | | |
+| Unlinked pairs (mean of 60) | Tail lift | Tail dependence |
+|---|---:|---:|
+| raw returns | 3.167 | 0.317 |
+| after removing the common factor | 1.807 | 0.181 |
 
-## What this project does *not* establish
+## What this does *not* establish
 
-_State the limits explicitly. A README that names its own limits is more
-credible to a reviewer than one that does not._
+- **Edge recovery.** `recovery_reported` is `false`: the real transmission graph is unknown -- that is the question, not the answer -- so edge-recovery precision has no denominator.
+- **Crypto contagion.** This run contains no crypto assets.
