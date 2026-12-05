@@ -49,9 +49,10 @@ def run() -> dict:
              "project": "chaintrust-bench",
              "status": "partially addressed",
              "detail": "The benchmark now runs on 121 real SmartBugs-curated contracts "
-                       "across seven vulnerability classes, not authored cases. There "
-                       "is still no 1.2M-transaction corpus, no DOI or release, and no "
-                       "adopters."},
+                       "across seven vulnerability classes, not authored cases. The "
+                       "repository is released (v1.0.0 to v1.1.1) and archived on "
+                       "Zenodo (10.5281/zenodo.24094759). There is still no "
+                       "1.2M-transaction corpus and no adopters."},
             {"claim": "LLM audit agents cut manual audit workload 65%",
              "project": "llm-audit-agent",
              "status": "partially addressed",
@@ -73,8 +74,8 @@ def run() -> dict:
             {"claim": "PyHealth / RHealth extensions used by external research groups",
              "project": "pyhealth-rhealth-extension",
              "status": "partially addressed",
-             "detail": "An installable package now exists. It is not published to "
-                       "PyPI, so it has no downloads and no external users."},
+             "detail": "The package is published on PyPI as icuflow 0.1.0 "
+                       "(18 Nov 2026). No download count or external user is claimed."},
         ],
     }
     (ROOT / "results").mkdir(exist_ok=True)

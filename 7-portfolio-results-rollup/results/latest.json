@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-19T01:13:36+00:00",
+  "generated_at": "2026-12-05T03:18:26+00:00",
   "is_synthetic": true,
   "data_source": "each project's own results/latest.json",
   "summary": {
@@ -8,7 +8,7 @@
     "repos": [
       "1.0-Secure-Ai-Agent-Infrastructure",
       "2.0-Healthcare-Ai-Systems",
-      "3.0-financial-ai-systems",
+      "3.0-Financial-Ai-Systems",
       "4.0-Decision-Intelligence-Framework",
       "5.0-Ai-Engineering-Toolkit"
     ],
@@ -20,7 +20,7 @@
     "n_synthetic_data": 2,
     "n_real_data": 20,
     "n_with_site": 22,
-    "total_tests": 688
+    "total_tests": 713
   },
   "projects": [
     {
@@ -56,15 +56,15 @@
       "repo": "1.0-Secure-Ai-Agent-Infrastructure",
       "project": "2-chaintrust-bench",
       "has_results": true,
-      "generated_at": "2026-09-06T23:54:22+00:00",
+      "generated_at": "2026-12-01T15:51:25+00:00",
       "is_synthetic": false,
       "data_source": "SmartBugs curated corpus (annotated by its own authors), normalised into data/real-corpus.jsonl",
-      "n_tests": 30,
+      "n_tests": 42,
       "has_site": true,
       "headline": [
         {
           "metric": "Corpus size",
-          "value": 121,
+          "value": 141,
           "note": "cases"
         }
       ],
@@ -77,8 +77,8 @@
       "has_results": true,
       "generated_at": "2026-09-09T03:56:16+00:00",
       "is_synthetic": false,
-      "data_source": "real open LLM (qwen2.5-coder:7b) served locally via Ollama, auditing the worked-example contract through the agent's four stages with the hash-chained audit trail",
-      "n_tests": 18,
+      "data_source": "real open LLM (qwen2.5-coder:7b) served locally via Ollama, auditing the worked-example contract through the agent's four stages with its stage-by-stage audit trail",
+      "n_tests": 31,
       "has_site": true,
       "headline": [
         {
@@ -106,7 +106,7 @@
       "has_results": true,
       "generated_at": "2026-09-06T23:54:23+00:00",
       "is_synthetic": false,
-      "data_source": "MTS-Dialog, real doctor-patient consultation transcripts; see data/MANIFEST.json for hashes and retrieval times",
+      "data_source": "MTS-Dialog, real doctor-patient consultation transcripts; no file-level hashes are recorded for this dataset; the provenance block below gives the corpus and the counts",
       "n_tests": 32,
       "has_site": true,
       "headline": [
@@ -140,7 +140,7 @@
       "has_results": true,
       "generated_at": "2026-09-06T23:55:09+00:00",
       "is_synthetic": false,
-      "data_source": "PhysioNet MIMIC-IV clinical database demo (open access); see data/MANIFEST.json for file hashes and retrieval times",
+      "data_source": "PhysioNet MIMIC-IV clinical database demo (open access); per-file hashes, sizes and retrieval times are in the provenance block below",
       "n_tests": 32,
       "has_site": true,
       "headline": [
@@ -169,7 +169,7 @@
       "has_results": true,
       "generated_at": "2026-09-06T23:56:50+00:00",
       "is_synthetic": false,
-      "data_source": "PhysioNet BIDMC PPG and Respiration Dataset (open access); see data/MANIFEST.json for file hashes and retrieval times",
+      "data_source": "PhysioNet BIDMC PPG and Respiration Dataset (open access); per-record hashes, URLs and retrieval times are in the provenance block below",
       "n_tests": 33,
       "has_site": true,
       "headline": [
@@ -207,7 +207,7 @@
       "has_results": true,
       "generated_at": "2026-09-06T23:57:16+00:00",
       "is_synthetic": false,
-      "data_source": "PhysioNet MIMIC-IV clinical database demo (open access); see data/MANIFEST.json for file hashes and retrieval times",
+      "data_source": "PhysioNet MIMIC-IV clinical database demo (open access); file-level hashes are recorded by project 2, which builds this cohort",
       "n_tests": 29,
       "has_site": true,
       "headline": [
@@ -226,7 +226,7 @@
       "withheld": []
     },
     {
-      "repo": "3.0-financial-ai-systems",
+      "repo": "3.0-Financial-Ai-Systems",
       "project": "1-contagion-observatory",
       "has_results": true,
       "generated_at": "2026-09-07T00:11:33+00:00",
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "repo": "3.0-financial-ai-systems",
+      "repo": "3.0-Financial-Ai-Systems",
       "project": "2-filing-intelligence",
       "has_results": true,
       "generated_at": "2026-09-07T00:04:56+00:00",
@@ -284,7 +284,7 @@
       ]
     },
     {
-      "repo": "3.0-financial-ai-systems",
+      "repo": "3.0-Financial-Ai-Systems",
       "project": "3-private-credit-data-provenance",
       "has_results": true,
       "generated_at": "2026-09-07T00:06:16+00:00",
@@ -318,7 +318,7 @@
       ]
     },
     {
-      "repo": "3.0-financial-ai-systems",
+      "repo": "3.0-Financial-Ai-Systems",
       "project": "4-tokenized-fixed-income-analytics",
       "has_results": true,
       "generated_at": "2026-09-14T01:04:05+00:00",
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "repo": "3.0-financial-ai-systems",
+      "repo": "3.0-Financial-Ai-Systems",
       "project": "5-volatility-forecasting",
       "has_results": true,
       "generated_at": "2026-09-09T19:30:14+00:00",
@@ -354,7 +354,7 @@
       ]
     },
     {
-      "repo": "3.0-financial-ai-systems",
+      "repo": "3.0-Financial-Ai-Systems",
       "project": "6-portfolio-optimization-engine",
       "has_results": true,
       "generated_at": "2026-09-11T22:41:21+00:00",
@@ -383,10 +383,10 @@
       "withheld": []
     },
     {
-      "repo": "3.0-financial-ai-systems",
+      "repo": "3.0-Financial-Ai-Systems",
       "project": "7-portfolio-results-rollup",
       "has_results": true,
-      "generated_at": "2026-09-19T01:13:08+00:00",
+      "generated_at": "2026-09-19T01:13:36+00:00",
       "is_synthetic": true,
       "data_source": "each project's own results/latest.json",
       "n_tests": 22,
@@ -650,7 +650,7 @@
       "claim": "1.2M on-chain transactions; ChainTrust-Bench adopted by two fintech startups",
       "project": "chaintrust-bench",
       "status": "partially addressed",
-      "detail": "The benchmark now runs on 121 real SmartBugs-curated contracts across seven vulnerability classes, not authored cases. There is still no 1.2M-transaction corpus, no DOI or release, and no adopters."
+      "detail": "The benchmark now runs on 121 real SmartBugs-curated contracts across seven vulnerability classes, not authored cases. The repository is released (v1.0.0 to v1.1.1) and archived on Zenodo (10.5281/zenodo.24094759). There is still no 1.2M-transaction corpus and no adopters."
     },
     {
       "claim": "LLM audit agents cut manual audit workload 65%",
@@ -668,7 +668,7 @@
       "claim": "PyHealth / RHealth extensions used by external research groups",
       "project": "pyhealth-rhealth-extension",
       "status": "partially addressed",
-      "detail": "An installable package now exists. It is not published to PyPI, so it has no downloads and no external users."
+      "detail": "The package is published on PyPI as icuflow 0.1.0 (18 Nov 2026). No download count or external user is claimed."
     }
   ]
 }

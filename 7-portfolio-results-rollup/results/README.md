@@ -4,7 +4,7 @@
 > below is read from the file that project's own demo wrote, and this
 > page is rewritten from the same run that writes `latest.json`.
 
-**Run date:** `2026-09-19T01:13:36+00:00`
+**Run date:** `2026-12-05T03:18:26+00:00`
 
 ## Portfolio at a glance
 
@@ -16,28 +16,28 @@
 | Running on **real** data | 20 |
 | Running on synthetic or authored data | 2 |
 | With a published website | 22 |
-| Test functions across the portfolio | 688 |
+| Test functions across the portfolio | 713 |
 
-Repositories walked: `1.0-Secure-Ai-Agent-Infrastructure`, `2.0-Healthcare-Ai-Systems`, `3.0-financial-ai-systems`, `4.0-Decision-Intelligence-Framework`, `5.0-Ai-Engineering-Toolkit`.
+Repositories walked: `1.0-Secure-Ai-Agent-Infrastructure`, `2.0-Healthcare-Ai-Systems`, `3.0-Financial-Ai-Systems`, `4.0-Decision-Intelligence-Framework`, `5.0-Ai-Engineering-Toolkit`.
 
 ## Every project, and what it ran on
 
 | Repository | Project | Run date | Data | Tests | Site |
 |---|---|---|---|---:|---|
 | `1.0-Secure-Ai-Agent-Infrastructure` | `1-agent-verification-harness` | 2026-09-07 | real | 32 | yes |
-| `1.0-Secure-Ai-Agent-Infrastructure` | `2-chaintrust-bench` | 2026-09-06 | real | 30 | yes |
-| `1.0-Secure-Ai-Agent-Infrastructure` | `3-llm-audit-agent` | 2026-09-09 | real | 18 | yes |
+| `1.0-Secure-Ai-Agent-Infrastructure` | `2-chaintrust-bench` | 2026-12-01 | real | 42 | yes |
+| `1.0-Secure-Ai-Agent-Infrastructure` | `3-llm-audit-agent` | 2026-09-09 | real | 31 | yes |
 | `2.0-Healthcare-Ai-Systems` | `1-clinical-empathy-analysis` | 2026-09-06 | real | 32 | yes |
 | `2.0-Healthcare-Ai-Systems` | `2-icu-early-warning` | 2026-09-06 | real | 32 | yes |
 | `2.0-Healthcare-Ai-Systems` | `3-physiological-waveform-pipeline` | 2026-09-06 | real | 33 | yes |
 | `2.0-Healthcare-Ai-Systems` | `4-pyhealth-rhealth-extension` | 2026-09-06 | real | 29 | yes |
-| `3.0-financial-ai-systems` | `1-contagion-observatory` | 2026-09-07 | real | 41 | yes |
-| `3.0-financial-ai-systems` | `2-filing-intelligence` | 2026-09-07 | real | 33 | yes |
-| `3.0-financial-ai-systems` | `3-private-credit-data-provenance` | 2026-09-07 | real | 30 | yes |
-| `3.0-financial-ai-systems` | `4-tokenized-fixed-income-analytics` | 2026-09-14 | real | 64 | yes |
-| `3.0-financial-ai-systems` | `5-volatility-forecasting` | 2026-09-09 | real | 5 | yes |
-| `3.0-financial-ai-systems` | `6-portfolio-optimization-engine` | 2026-09-11 | real | 9 | yes |
-| `3.0-financial-ai-systems` | `7-portfolio-results-rollup` | 2026-09-19 | synthetic / authored | 22 | yes |
+| `3.0-Financial-Ai-Systems` | `1-contagion-observatory` | 2026-09-07 | real | 41 | yes |
+| `3.0-Financial-Ai-Systems` | `2-filing-intelligence` | 2026-09-07 | real | 33 | yes |
+| `3.0-Financial-Ai-Systems` | `3-private-credit-data-provenance` | 2026-09-07 | real | 30 | yes |
+| `3.0-Financial-Ai-Systems` | `4-tokenized-fixed-income-analytics` | 2026-09-14 | real | 64 | yes |
+| `3.0-Financial-Ai-Systems` | `5-volatility-forecasting` | 2026-09-09 | real | 5 | yes |
+| `3.0-Financial-Ai-Systems` | `6-portfolio-optimization-engine` | 2026-09-11 | real | 9 | yes |
+| `3.0-Financial-Ai-Systems` | `7-portfolio-results-rollup` | 2026-09-19 | synthetic / authored | 22 | yes |
 | `4.0-Decision-Intelligence-Framework` | `1-decision-audit-framework` | 2026-09-06 | real | 33 | yes |
 | `4.0-Decision-Intelligence-Framework` | `2-optimization-under-uncertainty` | 2026-09-07 | real | 33 | yes |
 | `4.0-Decision-Intelligence-Framework` | `3-icu-triage-optimization` | 2026-09-06 | real | 26 | yes |
@@ -51,11 +51,11 @@ Repositories walked: `1.0-Secure-Ai-Agent-Infrastructure`, `2.0-Healthcare-Ai-Sy
 
 - **`1-agent-verification-harness`** — real US government releases (BLS, Federal Reserve); see data/MANIFEST.json for URLs, hashes and retrieval times
 - **`2-chaintrust-bench`** — SmartBugs curated corpus (annotated by its own authors), normalised into data/real-corpus.jsonl
-- **`3-llm-audit-agent`** — real open LLM (qwen2.5-coder:7b) served locally via Ollama, auditing the worked-example contract through the agent's four stages with the hash-chained audit trail
-- **`1-clinical-empathy-analysis`** — MTS-Dialog, real doctor-patient consultation transcripts; see data/MANIFEST.json for hashes and retrieval times
-- **`2-icu-early-warning`** — PhysioNet MIMIC-IV clinical database demo (open access); see data/MANIFEST.json for file hashes and retrieval times
-- **`3-physiological-waveform-pipeline`** — PhysioNet BIDMC PPG and Respiration Dataset (open access); see data/MANIFEST.json for file hashes and retrieval times
-- **`4-pyhealth-rhealth-extension`** — PhysioNet MIMIC-IV clinical database demo (open access); see data/MANIFEST.json for file hashes and retrieval times
+- **`3-llm-audit-agent`** — real open LLM (qwen2.5-coder:7b) served locally via Ollama, auditing the worked-example contract through the agent's four stages with its stage-by-stage audit trail
+- **`1-clinical-empathy-analysis`** — MTS-Dialog, real doctor-patient consultation transcripts; no file-level hashes are recorded for this dataset; the provenance block below gives the corpus and the counts
+- **`2-icu-early-warning`** — PhysioNet MIMIC-IV clinical database demo (open access); per-file hashes, sizes and retrieval times are in the provenance block below
+- **`3-physiological-waveform-pipeline`** — PhysioNet BIDMC PPG and Respiration Dataset (open access); per-record hashes, URLs and retrieval times are in the provenance block below
+- **`4-pyhealth-rhealth-extension`** — PhysioNet MIMIC-IV clinical database demo (open access); file-level hashes are recorded by project 2, which builds this cohort
 - **`1-contagion-observatory`** — real daily value-weighted returns of the Fama-French 10 industry portfolios (Kenneth R. French Data Library; see data/MANIFEST.json for the URL, sha256 and retrieval time)
 - **`2-filing-intelligence`** — real 10-K filings retrieved from SEC EDGAR (see data/MANIFEST.json for URLs, hashes and retrieval times)
 - **`3-private-credit-data-provenance`** — real BDC 10-K filings from SEC EDGAR; see data/MANIFEST.json for URLs, hashes and retrieval times
@@ -88,7 +88,7 @@ not measured, however often it may appear elsewhere.
 | `1-agent-verification-harness` | Precision | 1 | on flagged claims |
 | `1-agent-verification-harness` | Recall | 0.6667 | of bad claims caught |
 | `1-agent-verification-harness` | Claims checked | 12 |  |
-| `2-chaintrust-bench` | Corpus size | 121 | cases |
+| `2-chaintrust-bench` | Corpus size | 141 | cases |
 | `3-llm-audit-agent` | Findings the agent kept after re-checking them | 2 | on openai:qwen2.5-coder:7b, verified against the source |
 | `3-llm-audit-agent` | Findings it dropped because it could not verify them | 2 | self-correction; the whole point of the verify stage |
 | `3-llm-audit-agent` | Seconds for the four-stage audit | 68.3 | one contract, CPU, a real language model rather than the stub |
@@ -195,7 +195,7 @@ Real 10-K filings are now retrieved from SEC EDGAR with a data manifest (URLs, s
 This repo now runs on real Fama-French 10-industry daily returns (756 trading days, 90 candidate pairs) from the Kenneth R. French Data Library, with a manifest. The 7,500-crypto / 6,000-equity scale is from other work and is not reproduced here.
 
 **1.2M on-chain transactions; ChainTrust-Bench adopted by two fintech startups** — `chaintrust-bench`  
-The benchmark now runs on 121 real SmartBugs-curated contracts across seven vulnerability classes, not authored cases. There is still no 1.2M-transaction corpus, no DOI or release, and no adopters.
+The benchmark now runs on 121 real SmartBugs-curated contracts across seven vulnerability classes, not authored cases. The repository is released (v1.0.0 to v1.1.1) and archived on Zenodo (10.5281/zenodo.24094759). There is still no 1.2M-transaction corpus and no adopters.
 
 **LLM audit agents cut manual audit workload 65%** — `llm-audit-agent`  
 A real open language model (qwen2.5-coder:7b via Ollama) has now been run: the agent re-checks each finding and drops the ones it cannot verify (2 confirmed, 2 dropped on the worked example). No 65% workload reduction is measured, and on the 121-case SmartBugs corpus the agent does not beat the rule-based baseline on macro-F1.
@@ -204,7 +204,7 @@ A real open language model (qwen2.5-coder:7b via Ollama) has now been run: the a
 Runs on the real PhysioNet MIMIC-IV demo (~100 ICU stays -- a demonstration, not a study). At matched sensitivity, calibrated logistic risk cuts false alerts 19.4% for hypotension (6.5% for hypoxemia) and improves calibration (ECE 0.42 -> 0.045). The 12,000-patient / 58,000-hour scale is from other work, not this demo.
 
 **PyHealth / RHealth extensions used by external research groups** — `pyhealth-rhealth-extension`  
-An installable package now exists. It is not published to PyPI, so it has no downloads and no external users.
+The package is published on PyPI as icuflow 0.1.0 (18 Nov 2026). No download count or external user is claimed.
 
 ## What this roll-up does *not* establish
 

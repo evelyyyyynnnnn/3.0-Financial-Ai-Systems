@@ -6,15 +6,15 @@
 
 ## Status
 
-Working code with a runnable demo and 15 tests.
+Working code with a runnable demo and 22 tests.
 
 The roll-up walks the five repositories and reads each project's
 `results/latest.json` (preferring `latest-real.json` where one exists). A number
 with no run behind it cannot appear here, and a project that has never been run
 is listed as such rather than quietly omitted.
 
-As of the last run it covers **22 projects**, of which **19 report a run on real
-data** and 3 are labelled synthetic or authored. The roll-up's own
+As of the last run it covers **22 projects**, of which **20 report a run on real
+data** and 2 are labelled synthetic or authored. The roll-up's own
 `is_synthetic` stays `true`: it has no data source beyond the other projects'
 result files.
 
@@ -28,7 +28,7 @@ See `results/README.md` for the run date and the full table.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q     # 15 tests
+python -m pytest tests/ -q     # 22 tests
 python -m src.demo             # runs everything, rewrites results/ and website/
 ```
 
